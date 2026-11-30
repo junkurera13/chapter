@@ -13,6 +13,8 @@ import type * as chapterAgent from "../chapterAgent.js";
 import type * as chapterValidators from "../chapterValidators.js";
 import type * as connections from "../connections.js";
 import type * as crons from "../crons.js";
+import type * as goalValidators from "../goalValidators.js";
+import type * as goals from "../goals.js";
 import type * as http from "../http.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_togetherUnlock from "../lib/togetherUnlock.js";
@@ -35,6 +37,8 @@ declare const fullApi: ApiFromModules<{
   chapterValidators: typeof chapterValidators;
   connections: typeof connections;
   crons: typeof crons;
+  goalValidators: typeof goalValidators;
+  goals: typeof goals;
   http: typeof http;
   "lib/auth": typeof lib_auth;
   "lib/togetherUnlock": typeof lib_togetherUnlock;

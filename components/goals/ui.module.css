@@ -1,0 +1,273 @@
+/* Faces */
+
+.faces {
+  --face-size: 24px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.faceStack {
+  display: inline-flex;
+  padding-left: calc(var(--face-size) * 0.28);
+}
+
+.face {
+  display: grid;
+  width: var(--face-size);
+  height: var(--face-size);
+  margin-left: calc(var(--face-size) * -0.28);
+  flex: none;
+  overflow: hidden;
+  place-items: center;
+  border: 2px solid var(--face-ring, #fff);
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    var(--accent-light, #f2d9fb),
+    color-mix(in srgb, var(--accent-mid, #b985d2) 70%, white)
+  );
+  color: color-mix(in srgb, var(--accent-dark, #5b3d6e) 86%, black);
+  font: 560 calc(var(--face-size) * 0.42) / 1 var(--font-chapter-sans), system-ui, sans-serif;
+}
+
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.faceCount {
+  color: rgba(45, 39, 34, 0.56);
+  font: 560 13px/1 var(--font-chapter-sans), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/*
+ * Candy: the same raised crystal as the tab pill in the dock, tinted with
+ * the chapter's accent. Reserved for the one action that matters on a screen.
+ */
+.candy {
+  --candy-hi: var(--accent-light, #ffd4e1);
+  --candy-mid: color-mix(in srgb, var(--accent-mid, #f0719d) 62%, var(--accent-light, #ffd4e1));
+  --candy-lo: var(--accent-mid, #f0719d);
+  --candy-deep: color-mix(in srgb, var(--accent-mid, #f0719d) 64%, var(--accent-dark, #7c2a49));
+  --candy-ink: color-mix(in srgb, var(--accent-dark, #7c2a49) 78%, black);
+
+  position: relative;
+  display: inline-flex;
+  min-height: 48px;
+  padding: 0 26px;
+  overflow: hidden;
+  isolation: isolate;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background:
+    radial-gradient(54% 110% at 0% 48%, rgba(255, 255, 255, 0.5) 0%, transparent 72%),
+    radial-gradient(
+      54% 110% at 100% 52%,
+      color-mix(in srgb, var(--candy-deep) 70%, transparent) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--candy-hi) 92%, white) 0%,
+      var(--candy-mid) 25%,
+      var(--candy-lo) 72%,
+      var(--candy-deep) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 2px color-mix(in srgb, var(--candy-deep) 50%, transparent),
+    0 1px 2px rgba(20, 14, 10, 0.16),
+    0 10px 26px color-mix(in srgb, var(--candy-lo) 32%, transparent);
+  color: var(--candy-ink);
+  cursor: pointer;
+  font: 650 14px/1 var(--font-chapter-instrument), system-ui, sans-serif;
+  letter-spacing: -0.012em;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    opacity 200ms ease;
+}
+
+.candy::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px 5px 6px;
+  border-radius: 999px;
+  background:
+    linear-gradient(114deg, transparent 0 24%, rgba(255, 255, 255, 0.16) 25% 40%, transparent 41%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--candy-hi) 88%, white) 0%,
+      var(--candy-mid) 46%,
+      var(--candy-lo) 100%
+    );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  content: "";
+}
+
+.candy::after {
+  position: absolute;
+  top: 6px;
+  right: 22%;
+  left: 18%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.46) 38%,
+    rgba(255, 255, 255, 0.2) 68%,
+    transparent
+  );
+  content: "";
+  transform: skewX(-14deg);
+}
+
+.candy:active {
+  transform: scale(0.97);
+}
+
+.candy:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.candy:focus-visible,
+.quiet:focus-visible,
+.dark:focus-visible,
+.round:focus-visible {
+  outline: 2px solid #9e8265;
+  outline-offset: 3px;
+}
+
+.dark,
+.quiet {
+  display: inline-flex;
+  min-height: 42px;
+  padding: 0 19px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: 600 13px/1 var(--font-chapter-instrument), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.dark {
+  background: #1b1918;
+  color: #fff;
+}
+
+.quiet {
+  background: #f3f2ef;
+  color: rgba(37, 33, 29, 0.78);
+}
+
+.quiet:hover {
+  background: #ebe9e5;
+  color: #25211d;
+}
+
+.dark:active,
+.quiet:active,
+.round:active {
+  transform: scale(0.96);
+}
+
+.dark:disabled,
+.quiet:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+/* Round icon buttons: back, close, more. */
+.round {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(248, 247, 245, 0.86);
+  color: rgba(45, 39, 34, 0.7);
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 150ms ease,
+    color 150ms ease,
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.round svg {
+  width: 18px;
+  height: 18px;
+}
+
+.round:hover {
+  background: #f0eeea;
+  color: #25211d;
+}
+
+/* Empty states share one gentle composition: two orbs, a line, an action. */
+.empty {
+  display: grid;
+  min-height: 100svh;
+  padding: 32px 24px 150px;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.emptyOrbs {
+  display: flex;
+  margin-bottom: 26px;
+}
+
+.emptyOrbs > * + * {
+  margin-left: -10px;
+}
+
+.empty h1 {
+  margin: 0;
+  color: #25211e;
+  font: 440 clamp(31px, 5vw, 43px) / 1 var(--font-chapter-sans), system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.empty > button,
+.empty > a {
+  margin-top: 26px;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candy,
+  .dark,
+  .quiet,
+  .round {
+    transition: none;
+  }
+}

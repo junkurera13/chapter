@@ -1,21 +1,23 @@
 "use client";
 
-import { useRef, type KeyboardEvent } from "react";
+import { useRef, type KeyboardEvent, type ReactNode } from "react";
 import { ChapterMark } from "@/components/ChapterMark";
 import ChapterProfileMenu from "@/components/ChapterProfileMenu";
 import styles from "./BottomNavigation.module.css";
 
-export const CHAPTER_TABS = ["You", "Now", "Together"] as const;
+export const CHAPTER_TABS = ["Discover", "Make", "Mine"] as const;
 export type ChapterTabIndex = 0 | 1 | 2;
 
 type BottomNavigationProps = {
   activeIndex: ChapterTabIndex;
   onChange: (index: ChapterTabIndex) => void;
+  profile?: ReactNode;
 };
 
 export default function BottomNavigation({
   activeIndex,
   onChange,
+  profile = <ChapterProfileMenu />,
 }: BottomNavigationProps) {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -83,9 +85,7 @@ export default function BottomNavigation({
 
       <ChapterMark className={styles.logo} />
 
-      <div className={styles.profile}>
-        <ChapterProfileMenu />
-      </div>
+      <div className={styles.profile}>{profile}</div>
     </div>
   );
 }

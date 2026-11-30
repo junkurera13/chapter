@@ -1,0 +1,456 @@
+.view {
+  position: relative;
+  min-height: 100svh;
+  overflow-x: hidden;
+  isolation: isolate;
+  background: #fff;
+  color: #25211d;
+}
+
+.atmosphere {
+  position: absolute;
+  z-index: -1;
+  top: -220px;
+  left: 50%;
+  width: min(1100px, 180vw);
+  height: 680px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent-light) 64%, transparent),
+    transparent
+  );
+  opacity: 0.5;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 600ms ease;
+}
+
+.view[data-stage="composing"] .atmosphere {
+  animation: swell 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.view[data-stage="preview"] .atmosphere {
+  opacity: 0.8;
+}
+
+@keyframes swell {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.back {
+  position: fixed;
+  z-index: 10;
+  top: 18px;
+  left: 18px;
+}
+
+.column {
+  display: grid;
+  width: min(600px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(96px, 20vh, 180px) 0 170px;
+  justify-items: center;
+  text-align: center;
+}
+
+.view[data-stage="preview"] .column {
+  padding-top: 92px;
+}
+
+.orbStage {
+  position: relative;
+  display: grid;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 30px;
+  place-items: center;
+}
+
+.orbLayer {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+
+.orbLayer > span {
+  transition:
+    width 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 420ms ease;
+}
+
+.view[data-stage="composing"] .orbLayer {
+  animation: think 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes think {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.ripples span {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent-mid) 60%, transparent);
+  opacity: 0;
+  animation: ripple 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.ripples span:nth-child(2) {
+  animation-delay: 0.7s;
+}
+
+.ripples span:nth-child(3) {
+  animation-delay: 1.4s;
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.8;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.writer {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+}
+
+.remixChip {
+  display: inline-flex;
+  min-height: 32px;
+  margin-bottom: 18px;
+  padding: 0 10px 0 11px;
+  align-items: center;
+  gap: 7px;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light) 55%, #f6f5f3);
+  color: color-mix(in srgb, var(--accent-dark) 80%, black);
+  cursor: pointer;
+  font: 600 12.5px/1 var(--font-chapter-instrument), system-ui, sans-serif;
+}
+
+.remixChip svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.remixChip span {
+  margin-left: 2px;
+  opacity: 0.55;
+  font-size: 15px;
+}
+
+.field {
+  position: relative;
+  display: grid;
+  width: 100%;
+}
+
+.field textarea,
+.placeholder {
+  grid-area: 1 / 1;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font: 500 clamp(30px, 6.4vw, 46px) / 1.06 var(--font-chapter-sans), system-ui, sans-serif;
+  letter-spacing: -0.05em;
+  text-align: center;
+}
+
+.field textarea {
+  min-height: 1.06em;
+  overflow: hidden;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  caret-color: var(--accent-mid);
+  color: #25211d;
+  transition: opacity 300ms ease;
+}
+
+.field textarea:disabled {
+  opacity: 0.5;
+  -webkit-text-fill-color: currentColor;
+}
+
+.placeholder {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  color: rgba(45, 39, 34, 0.2);
+  pointer-events: none;
+}
+
+.placeholder > span {
+  grid-area: 1 / 1;
+}
+
+.submitSlot {
+  display: grid;
+  height: 64px;
+  margin-top: 26px;
+  place-items: center;
+}
+
+.go {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: #1b1918;
+  box-shadow: 0 10px 26px rgba(27, 25, 24, 0.2);
+  color: #fff;
+  cursor: pointer;
+}
+
+.go svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+
+.go:active {
+  transform: scale(0.94);
+}
+
+.go:focus-visible {
+  outline: 2px solid #9e8265;
+  outline-offset: 3px;
+}
+
+.error {
+  margin: 8px 0 0;
+  color: #9d4051;
+  font: 500 13px/1.4 var(--font-chapter-sans), system-ui, sans-serif;
+}
+
+.matches {
+  display: grid;
+  width: min(440px, 100%);
+  margin: 18px 0 0;
+  padding: 0;
+  gap: 6px;
+  list-style: none;
+}
+
+.match {
+  display: flex;
+  min-height: 58px;
+  padding: 0 10px 0 12px;
+  align-items: center;
+  gap: 12px;
+  border-radius: 20px;
+  background: #f8f7f5;
+  color: #25211d;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    background 150ms ease,
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.match:hover {
+  background: #f3f2ef;
+}
+
+.match:active {
+  transform: scale(0.985);
+}
+
+.matchTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font: 560 15px/1.2 var(--font-chapter-sans), system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.matchAction {
+  display: inline-flex;
+  min-height: 32px;
+  padding: 0 13px;
+  align-items: center;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(40, 34, 28, 0.06);
+  font: 620 12.5px/1 var(--font-chapter-instrument), system-ui, sans-serif;
+}
+
+.assembling {
+  display: grid;
+  width: min(440px, 100%);
+  margin-top: 6px;
+  gap: 10px;
+}
+
+.assembling span {
+  height: 92px;
+  border-radius: 24px;
+  background:
+    linear-gradient(
+      100deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.85) 45%,
+      transparent 70%
+    )
+    0 0 / 220% 100% no-repeat,
+    #f6f5f3;
+  animation: sheen 1.6s ease-in-out infinite;
+}
+
+.assembling span[data-shape="1"] {
+  height: 72px;
+  animation-delay: 0.2s;
+}
+
+.assembling span[data-shape="2"] {
+  height: 120px;
+  animation-delay: 0.4s;
+}
+
+@keyframes sheen {
+  from {
+    background-position: 160% 0, 0 0;
+  }
+
+  to {
+    background-position: -60% 0, 0 0;
+  }
+}
+
+.preview {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+}
+
+.title {
+  width: 100%;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: #25211d;
+  font: 500 clamp(40px, 8vw, 60px) / 1 var(--font-chapter-sans), system-ui, sans-serif;
+  letter-spacing: -0.06em;
+  text-align: center;
+  transition: border-color 200ms ease;
+}
+
+.title:hover {
+  border-bottom-color: rgba(45, 39, 34, 0.08);
+}
+
+.title:focus {
+  border-bottom-color: color-mix(in srgb, var(--accent-mid) 60%, transparent);
+}
+
+.goal {
+  max-width: 400px;
+  margin: 12px 0 0;
+  color: rgba(45, 39, 34, 0.58);
+  font: 450 15px/1.45 var(--font-chapter-instrument), system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+.accents {
+  display: flex;
+  margin-top: 24px;
+  gap: 4px;
+}
+
+.accentOption {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accentOption[aria-checked="true"] {
+  box-shadow: 0 0 0 1.5px rgba(45, 39, 34, 0.5);
+}
+
+.accentOption:hover {
+  transform: scale(1.1);
+}
+
+.accentOption:active {
+  transform: scale(0.92);
+}
+
+.accentOption:focus-visible {
+  outline: 2px solid #9e8265;
+  outline-offset: 2px;
+}
+
+.start {
+  min-width: 188px;
+  min-height: 54px;
+  margin-top: 26px;
+  font-size: 15px;
+}
+
+.previewBlocks {
+  display: grid;
+  width: 100%;
+  margin-top: 44px;
+  gap: 12px;
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view[data-stage="composing"] .atmosphere,
+  .view[data-stage="composing"] .orbLayer,
+  .ripples span,
+  .assembling span {
+    animation: none;
+  }
+}

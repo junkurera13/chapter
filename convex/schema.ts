@@ -6,6 +6,11 @@ import {
   experienceKindValidator,
   feedbackVerdictValidator,
 } from "./chapterValidators";
+import {
+  goalAccentValidator,
+  goalCadenceValidator,
+  goalMetricValidator,
+} from "./goalValidators";
 
 const graphNodeCategoryValidator = v.union(
   v.literal("experience"),
@@ -239,6 +244,88 @@ export default defineSchema({
     "connectionId",
     "createdAt",
   ]),
+
+  // A chapter is a small app built around one goal that people join. Its
+  // blocks come from a fixed vocabulary (metric, cadence, milestones, chat)
+  // so a composed chapter can never be malformed.
+  goalChapters: defineTable({
+    creatorAccountId: v.id("accounts"),
+    title: v.string(),
+    goal: v.string(),
+    accent: goalAccentValidator,
+    durationDays: v.number(),
+    metric: v.optional(goalMetricValidator),
+    cadence: v.optional(goalCadenceValidator),
+    milestones: v.array(v.string()),
+    remixOfId: v.optional(v.id("goalChapters")),
+    searchText: v.string(),
+    memberCount: v.number(),
+    endsAt: v.number(),
+    lastActivityAt: v.number(),
+    createdAt: v.number(),
+  })
+    .index("by_last_activity_at", ["lastActivityAt"])
+    .searchIndex("search_text", { searchField: "searchText" }),
+
+  // One row per person in a chapter. Running stats live here so the room can
+  // draw everyone's progress without replaying the entry log.
+  goalMembers: defineTable({
+    chapterId: v.id("goalChapters"),
+    accountId: v.id("accounts"),
+    joinedAt: v.number(),
+    firstValue: v.optional(v.number()),
+    bestValue: v.optional(v.number()),
+    lastValue: v.optional(v.number()),
+    totalValue: v.number(),
+    entryCount: v.number(),
+    lastActiveAt: v.number(),
+  })
+    .index("by_chapter_id_and_joined_at", ["chapterId", "joinedAt"])
+    .index("by_account_id_and_joined_at", ["accountId", "joinedAt"])
+    .index("by_chapter_id_and_account_id", ["chapterId", "accountId"]),
+
+  goalEntries: defineTable({
+    chapterId: v.id("goalChapters"),
+    accountId: v.id("accounts"),
+    kind: v.union(v.literal("metric"), v.literal("checkin")),
+    value: v.optional(v.number()),
+    dayKey: v.optional(v.string()),
+    createdAt: v.number(),
+  })
+    .index("by_chapter_id_and_account_id_and_created_at", [
+      "chapterId",
+      "accountId",
+      "createdAt",
+    ])
+    .index("by_chapter_id_and_account_id_and_day_key", [
+      "chapterId",
+      "accountId",
+      "dayKey",
+    ])
+    .index("by_chapter_id_and_day_key", ["chapterId", "dayKey"]),
+
+  goalMilestoneMarks: defineTable({
+    chapterId: v.id("goalChapters"),
+    accountId: v.id("accounts"),
+    milestoneIndex: v.number(),
+    createdAt: v.number(),
+  })
+    .index("by_chapter_id_and_account_id_and_milestone_index", [
+      "chapterId",
+      "accountId",
+      "milestoneIndex",
+    ])
+    .index("by_chapter_id", ["chapterId"]),
+
+  // Members talk here. Events are short lines Chapter writes when something
+  // worth noticing happens: someone joins, sets a best, reaches the goal.
+  goalMessages: defineTable({
+    chapterId: v.id("goalChapters"),
+    kind: v.union(v.literal("message"), v.literal("event")),
+    accountId: v.id("accounts"),
+    body: v.string(),
+    createdAt: v.number(),
+  }).index("by_chapter_id_and_created_at", ["chapterId", "createdAt"]),
 
   // Chapter's iMessage identity is intentionally separate from web accounts
   // in V1. Linking the two later will be an explicit, consented operation.

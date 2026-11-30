@@ -1,40 +1,41 @@
 # Chapter
 
-Chapter is a private iMessage agent that turns lived memories into solo
-experiences worth doing. The current V1 proves the experience engine before
-adding human matching.
-
-[`VISION.md`](./VISION.md) is the product source of truth.
+Chapter turns a goal into a small app that strangers join to reach it
+together. [`VISION.md`](./VISION.md) is the product source of truth.
 
 [`TODAY.md`](./TODAY.md) holds the current day's outcomes, while
 [`DAILY_LOG.md`](./DAILY_LOG.md) records the verified closeout for each day.
 
 ## Current slice
 
-- A private Photon/iMessage channel runs through Eve.
-- Only handles in `CHAPTER_TEST_IMESSAGE_HANDLE` are accepted.
-- Onboarding asks for one memory, then city and optional neighborhood.
-- Convex stores the Chapter profile, raw memories, experiences, and feedback.
-- “Give me an Andy” and “Give me a Marco” trigger three concurrent Parallel
-  research lanes, followed by one OpenRouter-composed experience.
-- Every saved experience has a typed contract and at least two verification
-  sources.
-- Save, Pass, Done, and natural feedback update the latest experience.
+- **Discover** lists every chapter, with search.
+- **Make** takes a goal in plain words, shows matching chapters while you type,
+  then composes a new one with OpenRouter (`/api/chapters/compose`).
+- **Mine** lists the chapters you're in, with your progress and this week.
+- **A chapter** (`/app/c/[id]`) renders its blocks (metric track, weekly
+  rhythm, milestones, chat) and can be joined, left and remixed.
+- Convex (`convex/goals.ts`) owns chapters, members, entries, milestone marks
+  and messages. Conversation and writes are members-only.
 
-The existing web shell comes from an earlier product iteration. It remains in
-place while the Now and You surfaces are rebuilt using the visual direction
-from the Chapter competition project. Together, Amelia, automatic delivery,
-Google Calendar, and image cards are later milestones.
+The iMessage agent and the earlier memory and experience tables are still in
+the repository but no longer surface in the web app.
 
 ## Architecture
 
 ```text
-iMessage → Eve → Chapter skill → Parallel evidence → OpenRouter composition
-             ↘ Convex profile, memories, experiences, feedback
+Make → /api/chapters/compose → OpenRouter → goal spec (lib/goals/spec.ts)
+                                              ↓
+Discover · Mine · Chapter  ←→  Convex goals (chapters, members, entries, chat)
 ```
 
-Eve is deliberately thin. The portable experience object and formatter live in
-`lib/chapter/`; Convex is durable product truth.
+The spec is a fixed vocabulary of blocks, never generated code. The same zod
+schema validates the model's output and the Convex `create` mutation.
+
+## Design preview
+
+`/preview` renders every goal screen from fixtures with no account or backend
+(`?screen=discover|make|mine|room|room-guest|empty`). It's served only in
+development.
 
 ## Local development
 

@@ -10,8 +10,10 @@ import styles from "./page.module.css";
 
 export default function AuthenticatedApp({
   initialTab,
+  remixId,
 }: {
   initialTab: ChapterTabIndex;
+  remixId: string | null;
 }) {
   return (
     <>
@@ -22,7 +24,7 @@ export default function AuthenticatedApp({
       </AuthLoading>
       <Authenticated>
         <AccountGate>
-          <ChapterApp initialTab={initialTab} />
+          <ChapterApp initialTab={initialTab} remixId={remixId} />
         </AccountGate>
       </Authenticated>
       <Unauthenticated>

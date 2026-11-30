@@ -293,6 +293,23 @@
   }
 }
 
+/* Phones: the mark steps aside, the dock and your face share the row. */
+@media (max-width: 560px) {
+  .logo {
+    display: none;
+  }
+
+  .dock {
+    left: var(--chrome-side);
+    width: calc(100vw - (var(--chrome-side) * 2) - 52px);
+    transform: none;
+  }
+
+  .profile {
+    right: var(--chrome-side);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tabs,
   .candy,

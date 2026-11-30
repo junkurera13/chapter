@@ -8,6 +8,23 @@
   min-height: 100svh;
 }
 
+.canvas::after {
+  position: fixed;
+  z-index: 15;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 132px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.86) 58%,
+    #fff 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
 .graphLoading {
   display: grid;
   min-height: 100svh;
@@ -389,4 +406,14 @@
   background: #1a1918;
   color: #fff;
   cursor: pointer;
+}
+
+.previewProfile {
+  display: block;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ead4f5, #ba84d5 64%, #76508d);
+  box-shadow: 0 3px 12px rgba(25, 22, 18, 0.16);
 }

@@ -4,20 +4,22 @@ import { redirect } from "next/navigation";
 import { requireChapterAccess } from "@/lib/chapter-access-server";
 
 import AuthenticatedApp from "./AuthenticatedApp";
+import type { ChapterTabIndex } from "./BottomNavigation";
+
+const VIEWS: Record<string, ChapterTabIndex> = { discover: 0, make: 1, mine: 2 };
 
 export default async function ChapterAppPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string; view?: string }>;
+  searchParams: Promise<{ view?: string; remix?: string }>;
 }) {
   await requireChapterAccess();
   const { isAuthenticated } = await auth();
   if (!isAuthenticated) {
     redirect("/sign-in?redirect_url=%2Fapp");
   }
-  const { tab, view } = await searchParams;
-  const selectedView = view ?? tab;
-  const initialTab = selectedView === "now" ? 1 : selectedView === "together" ? 2 : 0;
+  const { view, remix } = await searchParams;
+  const initialTab = VIEWS[view ?? ""] ?? 0;
 
-  return <AuthenticatedApp initialTab={initialTab} />;
+  return <AuthenticatedApp initialTab={initialTab} remixId={remix ?? null} />;
 }

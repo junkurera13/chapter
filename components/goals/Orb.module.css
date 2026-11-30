@@ -1,0 +1,93 @@
+.orb {
+  --orb-size: 48px;
+
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 24%,
+    var(--accent-light, #ffd4e1),
+    var(--accent-mid, #f0719d) 48%,
+    var(--accent-dark, #7c2a49) 100%
+  );
+  box-shadow:
+    inset calc(var(--orb-size) * 0.22) calc(var(--orb-size) * 0.2) calc(var(--orb-size) * 0.32)
+      rgba(255, 255, 255, 0.34),
+    inset calc(var(--orb-size) * -0.16) calc(var(--orb-size) * -0.2) calc(var(--orb-size) * 0.34)
+      color-mix(in srgb, var(--accent-dark, #7c2a49) 26%, transparent),
+    0 calc(var(--orb-size) * 0.2) calc(var(--orb-size) * 0.52)
+      color-mix(in srgb, var(--accent-dark, #7c2a49) 16%, transparent);
+  transition:
+    background 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A soft specular pool, so the orb reads as glass rather than paint. */
+.orb::after {
+  position: absolute;
+  top: 9%;
+  left: 17%;
+  width: 38%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.62),
+    rgba(255, 255, 255, 0) 70%
+  );
+  content: "";
+  filter: blur(calc(var(--orb-size) * 0.02));
+  transform: rotate(-18deg);
+}
+
+.orb[data-breathing="true"] {
+  animation: breathe 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+.glint {
+  position: absolute;
+  z-index: 1;
+  inset: -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 0 38%,
+    rgba(255, 255, 255, 0.78) 48%,
+    transparent 58% 100%
+  );
+  transform: translateX(-90%);
+  animation: glint 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+}
+
+@keyframes glint {
+  to {
+    transform: translateX(90%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb[data-breathing="true"],
+  .glint {
+    animation: none;
+  }
+
+  .glint {
+    display: none;
+  }
+}
